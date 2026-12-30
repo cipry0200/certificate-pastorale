@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Generator modern și gratuit pentru Certificat de Hirotonire A4 Landscape (300 DPI PDF) — Biserica Creștină Adventistă de Ziua a Șaptea, Conferința Muntenia." />
+  <title>Certificat de Hirotonire — Studio Digital A4</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- ==================== LEFT CONTROL PANEL ==================== -->
+    <aside class="editor-panel" aria-label="Date certificat">
+      <header class="panel-header">
+        <div class="brand-lockup">
+          <div class="brand-mark" aria-hidden="true">
+            <svg viewBox="2 2 158 142" id="uiBrandLogo"></svg>
+          </div>
+          <div>
+            <h1>Certificat de Hirotonire</h1>
+            <p>A4 Landscape · 300 DPI · Gratuit</p>
+          </div>
+        </div>
+        <button type="button" class="icon-btn" id="btnOpenEmailCfg" title="Configurare Email (Gratuit Google)" aria-label="Configurare Email">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+        </button>
+      </header>
+
+      <div class="panel-scroll">
+        <!-- Quick Mode + Palette -->
+        <section class="form-group">
+          <div class="group-head">
+            <span class="group-label">Stil &amp; Mod</span>
+            <button type="button" class="pill-toggle" id="btnBlankMode" aria-pressed="false">
+              <span class="dot"></span>
+              <span>Tipar Alb</span>
+            </button>
+          </div>
+          <div class="palette-grid" role="radiogroup" aria-label="Varianta grafică">
+            <button type="button" class="palette-card active" data-palette="bleumarin" role="radio" aria-checked="true">
+              <span class="swatch swatch-navy"></span>
+              <span class="palette-info">
+                <strong>Bleumarin &amp; Auriu</strong>
+                <small>Fidelă referinței</small>
+              </span>
+            </button>
+            <button type="button" class="palette-card" data-palette="maronuc" role="radio" aria-checked="false">
+              <span class="swatch swatch-walnut"></span>
+              <span class="palette-info">
+                <strong>Maro-Nuc &amp; Auriu</strong>
+                <small>Clasic cald</small>
+              </span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Persoană & Slujire -->
+        <section class="form-group">
+          <span class="group-label">Persoană și slujire</span>
+          <div class="split-formula-role">
+            <div class="field">
+              <label>Formulă</label>
+              <div class="seg-control" id="formulaControl">
+                <button type="button" class="seg-btn active" data-formula="Fratele">Fratele</button>
+                <button type="button" class="seg-btn" data-formula="Sora">Sora</button>
+              </div>
+            </div>
+            <div class="field">
+              <label>Slujire</label>
+              <div class="seg-control seg-3" id="roleControl">
+                <button type="button" class="seg-btn active" data-role="prezbiter">Prezbiter</button>
+                <button type="button" class="seg-btn" data-role="diacon">Diacon</button>
+                <button type="button" class="seg-btn" data-role="diaconiță">Diaconiță</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="inName">Nume complet candidat</label>
+            <input id="inName" type="text" placeholder="Ex: Andrei Ionescu" autocomplete="off" />
+          </div>
+
+          <div class="field">
+            <label for="inDate">Data consacrării (hirotonirii)</label>
+            <input id="inDate" type="date" />
+            <small class="field-hint" id="datePreviewHint">Ex: 14 martie 2026</small>
+          </div>
+        </section>
+
+        <!-- Biserica și ceremonia -->
+        <section class="form-group">
+          <span class="group-label">Biserica și ceremonia</span>
+          <div class="field">
+            <label for="inAssembly">Biserica adunării generale</label>
+            <input id="inAssembly" type="text" placeholder="Ex: București — Labirint" autocomplete="off" />
+          </div>
+
+          <div class="field">
+            <label for="inPastor">Pastor oficiant</label>
+            <input id="inPastor" type="text" placeholder="Ex: Alexandru-Gabriel Constantinescu" autocomplete="off" />
+            <small class="field-hint">Linia „PASTOR” de jos rămâne goală pentru semnătura olografă.</small>
+          </div>
+
+          <label class="check-row" for="chkSameChurch">
+            <input id="chkSameChurch" type="checkbox" checked />
+            <span>Biserica ceremoniei este aceeași cu adunarea generală</span>
+          </label>
+
+          <div class="field hidden" id="ceremonyChurchWrap">
+            <label for="inCeremony">Biserica ceremoniei</label>
+            <input id="inCeremony" type="text" placeholder="Ex: Ploiești — Centru" autocomplete="off" />
+          </div>
+        </section>
+
+        <!-- Registru local (optional) -->
+        <section class="form-group">
+          <span class="group-label">Registru local <span class="opt-badge">opțional</span></span>
+          <div class="split-2">
+            <div class="field">
+              <label for="inNr">Nr. certificat</label>
+              <input id="inNr" type="text" placeholder="Gol = linie liberă" autocomplete="off" />
+            </div>
+            <div class="field">
+              <label for="inDin">Data emiterii</label>
+              <input id="inDin" type="date" />
+            </div>
+          </div>
+          <small class="field-hint">Fiecare biserică locală își păstrează propriul registru. Dacă rămân goale, liniile se tipăresc libere pentru completare manuală.</small>
+        </section>
+
+        <!-- Email -->
+        <section class="form-group">
+          <div class="group-head">
+            <span class="group-label">Trimitere pe email <span class="opt-badge">opțional</span></span>
+            <button type="button" class="link-btn" id="btnOpenEmailCfgInline">Configurează</button>
+          </div>
+          <div class="field">
+            <label for="inEmailTo">Email pastor (destinatar)</label>
+            <input id="inEmailTo" type="email" placeholder="ex: pastor@exemplu.ro" autocomplete="email" />
+          </div>
+          <div class="field">
+            <label for="inEmailCc">CC (opțional)</label>
+            <input id="inEmailCc" type="text" placeholder="ex: alt.email@exemplu.ro (separat prin virgulă)" autocomplete="off" />
+          </div>
+          <div class="email-status-bar" id="emailStatusBar">
+            <span class="status-dot"></span>
+            <span id="emailStatusText">Backend email gratuit neconfigurat (descărcarea PDF funcționează instant).</span>
+          </div>
+        </section>
+
+        <!-- Personalizare avansată -->
+        <details class="adv-details">
+          <summary>Verset biblic și conferință (editabil)</summary>
+          <div class="adv-inner">
+            <div class="field">
+              <label for="inConference">Conferința</label>
+              <input id="inConference" type="text" value="Conferința Muntenia" />
+            </div>
+            <div class="field">
+              <label for="inVerse">Verset biblic</label>
+              <textarea id="inVerse" rows="3"></textarea>
+            </div>
+            <div class="field">
+              <label for="inVerseRef">Referință biblică</label>
+              <input id="inVerseRef" type="text" />
+            </div>
+          </div>
+        </details>
+
+        <div class="demo-row">
+          <button type="button" class="text-btn" id="btnFillSample">Încarcă exemplu</button>
+          <button type="button" class="text-btn" id="btnClearForm">Golește câmpurile</button>
+        </div>
+      </div>
+
+      <!-- Sticky actions footer -->
+      <footer class="panel-actions">
+        <button type="button" class="btn btn-primary" id="btnDownloadPdf">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          <span>Descarcă PDF A4 (300 DPI)</span>
+        </button>
+        <div class="actions-row-2">
+          <button type="button" class="btn btn-secondary" id="btnSendEmail">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+            </svg>
+            <span>Trimite Email</span>
+          </button>
+          <button type="button" class="btn btn-ghost" id="btnPrint">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 6 2 18 2 18 9"></polyline>
+              <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+              <rect x="6" y="14" width="12" height="8"></rect>
+            </svg>
+            <span>Tipărește</span>
+          </button>
+        </div>
+      </footer>
+    </aside>
+
+    <!-- ==================== RIGHT LIVE PREVIEW STAGE ==================== -->
+    <main class="preview-stage" id="previewStage">
+      <div class="stage-topbar">
+        <span class="stage-chip" id="stageMetaChip">A4 Landscape · 297 × 210 mm · Bleumarin &amp; Auriu</span>
+        <span class="stage-note">Previzualizare live 1:1 (vector)</span>
+      </div>
+
+      <div class="certificate-viewport" id="certViewport">
+        <div class="certificate-scaler" id="certScaler">
+          <!-- Exact approved vector A4 certificate (297 x 210 mm) -->
+          <section class="certificate-page" id="certPage" data-palette="bleumarin" aria-label="Previzualizare certificat">
+            <svg class="cert-frame-svg" id="certFrameSvg" viewBox="0 0 2970 2100" preserveAspectRatio="none" aria-hidden="true"></svg>
+            <svg class="cert-watermark" id="certWatermark" viewBox="2 2 158 142" aria-hidden="true"></svg>
+
+            <div class="cert-canvas">
+              <header class="cert-header">
+                <div class="cert-brand">
+                  <svg class="cert-logo" id="certLogo" viewBox="2 2 158 142" aria-hidden="true"></svg>
+                  <div class="cert-brand-text">
+                    <p class="cert-denom">Biserica Creștină Adventistă de Ziua a Șaptea</p>
+                    <p class="cert-conf" id="pvConference">Conferința Muntenia</p>
+                  </div>
+                </div>
+                <div class="cert-meta">
+                  <div class="meta-line"><span class="meta-key">Nr.</span><span class="fill-slot slot-meta-nr" id="pvNr"></span></div>
+                  <div class="meta-line"><span class="meta-key">Din</span><span class="fill-slot slot-meta-din" id="pvDin"></span></div>
+                </div>
+              </header>
+
+              <div class="cert-title-block">
+                <h2 class="cert-title">CERTIFICAT</h2>
+                <svg class="cert-ornament" id="certOrnament" viewBox="0 0 1120 38" aria-hidden="true"></svg>
+                <p class="cert-subtitle">DE HIROTONIRE</p>
+              </div>
+
+              <div class="cert-body">
+                <p>
+                  <span class="indent-lead" id="pvFormula">Fratele</span>
+                  <span class="fill-slot slot-name" id="pvName"></span>
+                  a fost <span id="pvVerb">consacrat</span> ca <span id="pvRole">prezbiter</span> cu binecuvântare
+                  <span class="nowrap-slot">în data de <span class="fill-slot slot-date" id="pvDate"></span>,</span>
+                  ca urmare a hotărârii adunării generale a Bisericii
+                  <span class="nowrap-slot">Creștine</span> Adventiste de Ziua a Șaptea din
+                  <span class="nowrap-slot"><span class="fill-slot slot-assembly" id="pvAssembly"></span>.</span>
+                </p>
+                <p>
+                  <span class="indent-lead">Ceremonia</span> a fost oficiată de pastorul
+                  <span class="nowrap-slot"><span class="fill-slot slot-pastor" id="pvPastor"></span>,</span>
+                  <span class="nowrap-slot">în Biserica <span class="fill-slot slot-church" id="pvCeremony"></span>,</span>
+                  drept pentru care eliberăm prezentul certificat.
+                </p>
+              </div>
+
+              <footer class="cert-footer">
+                <div class="cert-verse-wrap">
+                  <blockquote class="cert-verse" id="pvVerse"></blockquote>
+                  <p class="cert-verse-ref" id="pvVerseRef"></p>
+                </div>
+                <div class="cert-sig">
+                  <div class="sig-space"></div>
+                  <div class="sig-line"></div>
+                  <p class="sig-label">PASTOR</p>
+                </div>
+              </footer>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <p class="stage-footer-tip">
+        Recomandare tipărire: carton 250–300 g/m², A4 Landscape, scară 100%, fără margini. Semnătura pastorului se aplică olograf.
+      </p>
+    </main>
+  </div>
+
+  <!-- ==================== EMAIL BACKEND CONFIG MODAL ==================== -->
+  <div class="modal-backdrop hidden" id="emailCfgModal" role="dialog" aria-modal="true" aria-labelledby="cfgModalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="cfgModalTitle">⚙️ Configurare Email (Gratuit Google)</h3>
+        <button type="button" class="icon-btn" id="btnCloseEmailCfg" aria-label="Închide">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-intro">
+          Această aplicație este 100% statică și nu stochează date pe niciun server. Pentru a trimite PDF-ul automat pe email direct din browser, conectezi gratuit un URL Google Apps Script (din <strong>Varianta B</strong>):
+        </p>
+        <ol class="modal-steps">
+          <li>Deschide <strong>script.google.com</strong> → Proiect nou → lipește <code>Code.gs</code> din <strong>Varianta B</strong>.</li>
+          <li>Apasă <strong>Implementare → Implementare nouă → Aplicație web</strong> (acces: <em>Oricine</em>) și autorizează trimiterea emailurilor.</li>
+          <li>Copiază URL-ul care se termină în <code>/exec</code> și lipește-l mai jos. Se salvează doar local în browserul tău.</li>
+        </ol>
+        <div class="field">
+          <label for="inWebhookUrl">URL Google Apps Script Web App (<code>/exec</code>)</label>
+          <input id="inWebhookUrl" type="url" placeholder="https://script.google.com/macros/s/.../exec" autocomplete="off" />
+        </div>
+        <div class="modal-note">
+          <strong>Notă de confidențialitate:</strong> URL-ul este păstrat exclusiv în <code>localStorage</code> pe dispozitivul tău (nu este transmis nicăieri altundeva decât spre propriul tău script Google la trimitere).
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-ghost" id="btnClearWebhook">Șterge URL</button>
+        <button type="button" class="btn btn-primary" id="btnSaveWebhook">Salvează configurarea</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast notifications -->
+  <div class="toast-region" id="toastRegion" aria-live="polite"></div>
+
+  <script src="pdf-engine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
