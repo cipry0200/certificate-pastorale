@@ -248,7 +248,7 @@ html:has(#penDialog[open]){overflow:hidden}
 <div class="look" role="group" aria-label="Aspectul certificatului">
 <button type="button" class="option" data-style="solemn"><i class="swatch s2"></i>Două benzi</button>
 <button type="button" class="option" data-style="clasic"><i class="swatch s1"></i>Bandă în stânga</button>
-<label class="branding"><select aria-label="Sigla din antet" id="brand"><option value="twotone" selected>Simbol bleumarin &amp; auriu</option><option value="symbol">Simbol bleumarin (Oficial)</option><option value="word">Siglă oficială orizontală</option></select></label>
+<label class="branding"><select aria-label="Sigla din antet" id="brand"><option value="twotone" selected>Simbol bleumarin &amp; auriu</option><option value="symbol">Simbol bleumarin (Oficial)</option></select></label>
 <label class="check"><input type="checkbox" id="mark" checked> Filigran</label>
 </div>
 <details id="fine"><summary>Reglaje de tipar</summary><div class="finegrid">
@@ -324,7 +324,7 @@ html:has(#penDialog[open]){overflow:hidden}
 <script>
 // One scene describes the live preview and the A4 PDF. All dimensions in points.
 function atelier_(){
- const {fonts,symbol,edges,standard,badge}=resurse_();
+ const {fonts,symbol,edges,badge}=resurse_();
  const W=297*72/25.4,H=210*72/25.4;
  const month=['ianuarie','februarie','martie','aprilie','mai','iunie','iulie','august','septembrie','octombrie','noiembrie','decembrie'];
  const catalog={
@@ -368,7 +368,7 @@ function atelier_(){
   if(!d||d.type!=='ord'||!['clasic','solemn'].includes(d.style)||(d.gender!=null&&d.gender!=='m'))throw Error('Alege varianta certificatului.');
   let v={type:'ord',style:d.style,role:d.role,when:day(d.when),issued:day(d.issued),
     name:letters(d.name,84,'nume'),church:congregation(d.church,d.city,d.county),pastor:letters(d.pastor,84,'pastor'),
-    mark:d.mark!==false,brand:['twotone','symbol','word'].includes(d.brand)?d.brand:'twotone',number:d.number?letters(d.number,20,'număr',true):''};
+    mark:d.mark!==false,brand:d.brand==='symbol'?'symbol':'twotone',number:d.number?letters(d.number,20,'număr',true):''};
   if(!['prezbiter','diacon'].includes(d.role))throw Error('Alege slujba.');
   v.place=d.same===false?congregation(d.place,d.placeCity,d.placeCounty,true):v.church;
   if(d.issued<d.when)throw Error('Data emiterii este anterioară evenimentului.');
@@ -423,13 +423,7 @@ function atelier_(){
    return x;
   }
   const left=l+31, right=r-31;
-  if(d.brand==='word'){
-    const f=logoMM*72/25.4/148;
-    for(const o of standard){path(o,base,0,left-f*18,74-90.5*f,f); a[a.length-1].even=true}
-    line(left+f*690+15,56,left+f*690+15,94,gold,.9);
-    text('CONFERINȚA','C',12.5,left+f*690+30,71,base,'start',.9);
-    text('MUNTENIA','C',13.6,left+f*690+30,89,base,'start',1.35);
-  }else if(d.brand==='symbol'){
+  if(d.brand==='symbol'){
     const f=logoMM*72/25.4/148.18;
     path(badge,base,0,left-30*f,74-113.5*f,f);a[a.length-1].even=true;
     smallcaps('Biserica Creștină Adventistă de Ziua a Șaptea',left+148.18*f+12,69.7,15.4);
