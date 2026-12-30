@@ -2,7 +2,7 @@
 <html lang="ro">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Certificate pastorale · Conferința Muntenia</title>
 <style>
 *{box-sizing:border-box} :root{--navy:#112c49;--ink:#152d46;--muted:#52667a;--gold:#996f31;--edge:#d9dfe3;--bg:#f0f2f4;--blue:#163f65}
@@ -201,9 +201,225 @@ html:has(#penDialog[open]){overflow:hidden}
 @media(prefers-reduced-motion:reduce){#preview,.combo-menu,.combo-chev,.combo-opt,.seg-pill{transition:none!important}}
 @media(max-width:660px){.look-sep{display:none}.opt-emblem{padding:8px 10px;font-size:12.5px}.emb-swatch{width:17px;height:15px}.context-pill{font-size:11px;padding:2px 7px}}
 
+/* Certificate studio — shared working surface */
+.mobile,#endActions{display:none}
+html{color-scheme:light}
+body{background:#f4f5f6;color:#152d46;-webkit-font-smoothing:antialiased}
+button{transition:background-color .15s,border-color .15s,box-shadow .15s}
+button.main{background:#102e4b;border-color:#102e4b;font-weight:550;box-shadow:0 2px 4px #0d284714}
+button.main:hover{background:#1a4168}
+.actions button:not(.text){height:43px}
+#new{font-size:14px}
+header{border-color:#e3e6e8}
+.top{min-height:90px;padding-block:17px}
+main{padding-top:31px;gap:clamp(27px,3.3vw,60px)}
+aside{border-radius:14px;border:1px solid #e0e4e8;box-shadow:0 4px 18px #1b334805}
+section,.signsection{padding:22px 24px 24px}
+.fields{gap:17px;grid-template-columns:minmax(0,1fr)}
+.fields h2{line-height:1.1;font-size:23px}
+.field-block{gap:7px}
+label,.label,.congregation legend{font-weight:550;color:#263f56;font-size:13px}
+.congregation label{font-size:13px;color:#415268}
+.congregation legend{margin-bottom:11px}
+.congregation .pair{margin-top:12px}
+.issue label{display:flex;flex-direction:column;justify-content:flex-end}
+.issue label:last-child{display:block}
+.issue label small{font-size:11px}
+label>input:not([type=checkbox]),label>select,.seg-track,.combo-trigger{border-radius:9px}
+label>input:not([type=checkbox]),label>select{height:43px;margin-top:6px;padding:7px 11px;border-color:#d1d9e0}
+input::placeholder{color:#808c98}
+label>input:focus-visible{outline:2px solid #abc5db;outline-offset:1px}
+.combo-trigger{padding:13px 12px;border-color:#c5d1da}
+.combo-title{font-size:16px;letter-spacing:-.2px}
+.combo-sub{margin-top:2px}
+body:not(.draft) .combo-sub{display:none}
+.combo-trigger:before{content:"";width:16px;height:20px;flex-shrink:0;border:1.5px solid #a18049;border-radius:2px;background:linear-gradient(#ad8a50,#ad8a50) 50% 28%/9px 1px no-repeat,linear-gradient(#ad8a50,#ad8a50) 50% 47%/9px 1px no-repeat,radial-gradient(circle at 50% 75%,#ad8a50 1.9px,transparent 2px)}
+.combo-current{margin-right:auto}
+.seg-track{padding:4px;border-color:#e2e7eb;background:#f1f3f5}
+.seg-pill{min-height:36px}
+.seg-pill[aria-checked="true"]{background:white;color:#112c49;box-shadow:0 0 0 1px #ccd6df,0 2px 4px #21365109}
+.seg-pill[aria-checked=true]:before{content:"";display:block;width:8px;height:4px;border:solid #916b29;border-width:0 0 1.75px 1.75px;transform:translateY(-1px) rotate(-45deg)}
+#draftNote{color:#774b10}
+#signTitle{font-size:21px}
+#stage{max-width:min(100%,calc((100vh - 265px)*1.41422))}
+.tools{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 17px}
+.tools h2{font-size:25px;line-height:1.1}
+.tools .row{gap:14px}.tools .text{font-size:13.5px;font-weight:500}
+#preview{box-shadow:0 13px 28px #132d4512,0 2px 5px #132d451c;outline:1px solid #1c34410a}
+#previewMeta{margin-top:19px;display:flex;align-items:center;justify-content:space-between;gap:16px;font-size:13px;color:#526679}
+#previewState{color:#435f76}
+#demoBadge{display:none}
+.bottom{margin-top:8px;align-items:center;gap:6px}
+.bottom .muted{font-size:12.5px}
+.bottom svg{margin:0;width:14px;min-width:14px}
+#preferences{margin:18px auto 4px;border:1px solid #dce2e7;background:white;border-radius:12px;padding:15px}
+.look{margin:0;justify-content:start;gap:9px}
+#lookToggle[aria-expanded=true]{background:#e4ebf1;border-color:#ccd7de}
+#fine{border-top:1px solid #e7e9eb;padding-top:10px}
+.zoomScroll{overflow:auto;overscroll-behavior:contain}
+#zoom .row{background:#fff}
+#zoom .paper{width:100%}
+#review{font-size:13px}
+button svg{flex-shrink:0}
+@media screen and (min-width:901px){
+ .preview{top:20px}
+ .preview:has(#preferences:not([hidden])){position:static}
+}
+@media screen and (min-width:901px) and (max-width:1170px){
+ .top{gap:12px;padding-inline:2%}.brand-emblem{height:42px}.brand-line{font-size:15px}.wordmark{padding-left:14px}
+ h1{font-size:26px}.actions{gap:5px}.actions button{font-size:13px;padding-inline:9px}
+ .actions button.share{font-size:0;gap:0}
+ main{padding:22px 2%;gap:22px}
+ section,.signsection{padding:20px 17px}
+ .issue{grid-template-columns:1fr}.look-sep{display:none}
+}
+@media screen and (max-width:900px){
+ body{background:#f8f7f3;--page:clamp(16px,5vw,26px);padding-bottom:calc(100px + env(safe-area-inset-bottom))}
+ .mobile{display:block}
+ .desk,.wordmark,header .actions button:not(#new),#demoBadge,.look-sep{display:none!important}
+ .top{max-width:604px;min-height:0;flex-wrap:nowrap;justify-content:space-between;gap:6px;padding:15px var(--page)}
+ .brand-lockup{gap:10px}.brand-emblem{height:41px}
+ .brand-line{font-size:14px;line-height:1.13;letter-spacing:-.15px}
+ .brand-conf{font-size:7.4px;letter-spacing:1.35px;margin-top:4px;color:#7a5e2d}
+ .actions{width:auto;margin-left:auto}
+ #new{border-radius:22px;border:1px solid #d4dce1;padding:9px 14px;min-height:39px;gap:5px;font-size:14px}
+ #new svg{display:inline-block;width:16px;height:16px}
+ #mobileHeading{text-align:center;padding:29px 0 0;color:#102c46;font:clamp(30px,8.6vw,40px)/1.1 B,Georgia,serif;letter-spacing:-.45px}
+ #mobileHeading i{display:block;width:6px;height:6px;position:relative;background:#ae8746;margin:13px auto 0;transform:rotate(45deg)}
+ #mobileHeading i:before,#mobileHeading i:after{content:"";height:1px;width:44px;position:absolute;top:50%;left:50%;background:#b09359;transform-origin:left center;transform:rotate(-45deg) translateX(10px)}
+ #mobileHeading i:after{transform:rotate(135deg) translateX(10px)}
+ nav.steps{display:flex;align-items:center;justify-content:center;gap:9px;margin:16px auto 13px;max-width:550px;padding:0 calc(var(--page) + 3px)}
+ .steps button{font-size:13px;font-weight:500;min-height:44px;letter-spacing:-.13px;padding:0 2px;gap:6px;background:none;border:0;color:#607080}
+ .steps span{width:23px;height:23px;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;color:#576c7f;border:1px solid #cbd2d6;font-size:12px;font-variant-numeric:tabular-nums;background:#fff}
+ .steps i{flex:1;height:1px;max-width:45px;background:#d8d8d1}
+ .steps [aria-current]{color:#0d2b49;font-weight:650}
+ .steps [aria-current] span{color:#fff;background:#123451;border-color:#123451}
+ .steps .past span{background:#eee7da;color:#866029;border-color:#e0d6bd}
+ main{display:block;width:100%;padding:0 var(--page);max-width:590px;margin:auto}
+ aside{padding:0;border-radius:17px;border:1px solid #e6e3db;box-shadow:0 5px 16px #2e312d06;overflow:visible}
+ #part1,#part2,#signaturePanel,.preview,body.reviewing aside,body.reviewing nav.steps{display:none}
+ body[data-step="1"] #part1,body[data-step="2"] #part2,body[data-step="3"] #signaturePanel{display:grid}
+ body.reviewing .preview{display:block;position:static}
+ body.reviewing #mobileHeading{display:none}
+ body.reviewing main{padding-top:23px}
+ section,#signaturePanel{padding:23px clamp(16px,5vw,28px) 25px;border:0}
+ section.fields{gap:21px}
+ #signaturePanel{gap:14px}
+ .fields h2,#signTitle{font-size:21px}
+ .field-block{gap:8px}
+ label,.label,.congregation legend{font-size:14px}
+ label small{font-size:12px}
+ .congregation label{font-size:13px}
+ .congregation label small{font-size:11.5px}
+ .congregation .pair{gap:11px}
+ .issue{grid-template-columns:1fr}
+ label>input:not([type=checkbox]),label>select{width:100%;max-width:100%;min-width:0;height:48px;margin-top:8px;padding:10px 12px;font-size:16px;line-height:normal}
+ input[type=date]::-webkit-date-and-time-value{text-align:left}
+ .check{font-size:14px;align-items:flex-start;line-height:1.5}.check input{width:18px;height:18px;flex-shrink:0;margin-top:1px}
+ .combo-title{font-size:17px}
+ .combo-opt{min-height:59px}
+ .combo-opt-text strong{font-size:14px;overflow-wrap:anywhere;white-space:normal}
+ .combo-opt-meta .status-pill{display:none}
+ .combo-trigger{min-height:50px}
+ .seg-pill{min-height:39px;font-size:15px}
+ .help{font-size:13px;line-height:1.55}
+ #stage{min-width:0;max-width:100%}
+ .tools{margin-bottom:16px;gap:4px}
+ .tools h2{font-size:23px}.tools .row{gap:4px}.tools .text{min-height:42px;font-size:14px}
+ #expand{width:40px}
+ #zoom{max-width:100vw;width:100%;border-radius:0}
+ #zoom .paper{min-width:760px}
+ #zoom .zoomScroll{max-height:calc(94dvh - 65px)}
+ #preview{cursor:zoom-in}
+ #preferences{padding:12px}
+ .look{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+ .look button{padding:8px 3px;font-size:12px;font-weight:500;min-height:44px;white-space:normal}
+ .look .check{margin:0;grid-column:1/-1}
+ .look .emb-swatch{width:17px;height:16px}
+ .look .swatch{display:none}
+ #fine summary{font-size:14px;padding-block:4px}
+ #previewMeta{font-size:13px;margin-top:20px}
+ .bottom{align-items:flex-start;margin:14px 0}
+ .bottom svg{margin-top:2px}
+ #endActions{display:block;background:#fff;border-top:1px solid #e4e4e0;position:fixed;inset:auto 0 0;z-index:12;box-shadow:0 -4px 24px #172d4304;padding:12px var(--page) calc(12px + env(safe-area-inset-bottom))}
+ #navForm,#navPreview{max-width:545px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+ #navPreview{display:none}
+ body.reviewing #navForm{display:none}
+ body.reviewing #navPreview{display:flex}
+ #endActions button{min-height:49px;gap:8px;font-size:14px}
+ #endActions .text{padding:0 3px;color:#1a4361}
+ #endActions button.main{min-width:45%;padding:11px 13px;font-size:15px;border-radius:11px}
+ #endActions .share,#endActions .email{font-size:0;gap:0;width:45px;padding-inline:7px}
+ #endActions .share svg,#endActions .email svg{width:20px;height:20px}
+ #navPreview.incomplete button:not(#edit){display:none}
+ #navPreview.incomplete #edit{background:#123451;color:white;flex:1;border-radius:10px}
+ #msg{bottom:calc(87px + env(safe-area-inset-bottom));width:calc(100vw - 36px);max-width:510px}
+ #stepError{margin:12px var(--page);padding:14px;background:#fff1ef;color:#8b310f;border-radius:9px}
+ input{scroll-margin-block:130px}
+}
+@media screen and (max-width:370px){
+ .top{padding-block:12px}.brand-emblem{height:37px}.brand-line{font-size:13px}
+ .steps button{font-size:12px;gap:4px}nav.steps{gap:4px;margin:11px auto}
+ #mobileHeading{padding-top:21px}
+ .steps span{width:20px;height:20px;font-size:11px}
+ section.fields{gap:16px}
+ #endActions button,#endActions button.main{font-size:13px}
+ #navForm,#navPreview{gap:6px}
+ #endActions button.main{min-width:40%;padding:10px}
+ .tools h2{font-size:21px}
+}
+@media print{
+ .mobile,#previewMeta,#preferences,#endActions,#mobileHeading,.steps,#stepError,dialog[open],#msg{display:none!important}
+ body{background:#fff}#stage{max-width:none!important}
+ #preview{box-shadow:none;outline:none;opacity:1;transform:none}
+}
+.issue label small{display:none}
+@media screen and (max-width:900px){
+ #part2{border:0;gap:18px}
+ #part2 .congregation .help{line-height:1.45}
+ body.typing #endActions{visibility:hidden}
+}
+@media screen and (min-width:375px) and (max-width:900px){
+ .issue{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:end;gap:11px}
+ .issue input[type=date]{padding-inline:9px}
+}
+@media screen and (min-width:901px) and (max-width:1299px){
+ .issue{grid-template-columns:1fr}
+}
+@media screen and (max-width:900px){
+ #summary{background:white;border:1px solid #e6e3db;border-radius:15px;padding-inline:18px;margin:16px 0 18px}
+ #summary button{width:100%;border:0;border-radius:0;justify-content:space-between;background:none;white-space:normal;text-align:left;font-size:14px;line-height:1.4;padding:13px 1px;font-weight:450;gap:14px}
+ #summary button+button{border-top:1px solid #edeae5}
+ #summary button:after{content:"";border:solid #6d8090;border-width:1.5px 1.5px 0 0;width:7px;height:7px;transform:rotate(45deg);flex-shrink:0;margin-right:3px}
+ #summary strong{font-size:15px;font-weight:600}
+ #summary small{display:block;font-size:13px;line-height:1.5;margin-top:3px;color:#506378}
+ #summary span{overflow-wrap:anywhere;min-width:0}
+ #summary button:active{background:#f5f6f7}
+ #navPreview:has(.email:not([hidden])) .share{display:none}
+ #navPreview:has(.email:not([hidden])) .email{display:inline-flex}
+}
+@media screen and (min-width:901px) and (max-width:1240px){
+ #actions .share,#actions .email{font-size:0;gap:0;width:41px}
+}
+@media screen and (min-width:901px) and (max-height:570px){
+ #stage{max-width:100%}
+ .preview{position:static}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media print{
+ html,body,main,.preview,#stage{margin:0!important;padding:0!important;min-width:0!important;width:100%!important;height:auto!important;position:static!important}
+ #stage>*:not(#preview),body>div,body>nav{display:none!important}
+ body.invalid main:has(#preview svg){display:block}
+ #preview{position:fixed;inset:0;width:100%;height:100%;aspect-ratio:auto;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ #preview svg{display:block;width:100%;height:100%}
+}
+@media print{
+ #preview,#preview.is-switching{transition:none!important;animation:none!important;opacity:1!important;transform:none!important}
+}
+
 </style>
 </head>
-<body>
+<body data-step="1">
 <header><div class="top">
 <div class="brand-lockup" aria-label="Biserica Adventistă de Ziua a Șaptea — Conferința Muntenia">
 <svg class="brand-emblem" viewBox="2 2 158 142" aria-hidden="true"><path d="M 84.4 133.6 C 84.4 134.2 85.1 134.2 85.2 133.6 C 86.1 129.4 87.4 126.6 89.5 123.8 L 84.9 123.8 C 84.7 123.8 84.5 124.0 84.5 124.2 C 84.5 124.2 84.5 124.2 84.5 124.2 L 84.5 133.6 L 84.4 133.6 Z M 106.6 112.2 L 96.1 122.8 C 89.7 129.2 84.4 134.7 84.4 140.7 L 84.4 142.4 C 84.4 142.9 85.0 142.9 85.1 142.5 C 87.1 137.1 93.7 131.4 105.7 133.4 C 105.7 133.4 158.3 142.5 158.8 142.5 C 159.3 142.5 159.6 142.0 159.2 141.6 C 159.0 141.4 134.7 117.1 134.7 117.1 L 106.6 112.2 L 106.6 112.2 Z M 68.6 123.8 C 68.4 123.8 68.2 123.6 68.2 123.4 L 68.2 118.0 C 68.2 117.8 68.4 117.6 68.6 117.6 L 77.8 117.6 C 78.0 117.6 78.2 117.4 78.2 117.2 C 78.2 112.3 74.5 109.0 59.7 111.6 L 27.8 117.1 C 27.8 117.1 3.5 141.4 3.3 141.6 C 3.0 142.0 3.2 142.5 3.7 142.5 C 4.1 142.5 56.8 133.4 56.8 133.4 C 68.9 131.4 75.5 137.1 77.4 142.5 C 77.6 143.0 78.1 142.9 78.1 142.4 L 78.1 124.2 C 78.1 124.0 77.9 123.8 77.7 123.8 L 68.6 123.8 Z" fill="#112c49" fill-rule="evenodd"/><path d="M 118.4 75.1 C 118.2 74.5 117.7 74.4 117.7 75.1 C 117.8 81.2 116.0 86.4 104.9 97.6 L 96.1 106.4 C 92.1 110.4 88.5 114.1 86.4 117.7 L 95.1 117.7 L 96.1 116.7 L 108.7 104.1 C 119.2 93.4 120.7 82.3 118.4 75.1 Z M 53.9 47.7 C 43.4 58.2 41.9 69.3 44.2 76.6 C 44.4 77.2 44.9 77.3 44.9 76.6 C 44.8 70.5 46.6 65.3 57.7 54.1 L 81.7 30.1 C 88.1 23.7 93.4 18.2 93.4 12.2 L 93.4 2.9 C 93.4 2.3 92.7 2.3 92.6 2.9 C 91.0 10.6 88.0 13.6 81.6 19.9 L 53.9 47.7 L 53.9 47.7 Z M 93.4 28.8 L 93.4 19.4 C 93.4 18.8 92.7 18.8 92.6 19.4 C 91.1 27.0 88.0 30.0 81.7 36.4 L 56.5 61.5 C 44.3 73.7 42.2 85.6 48.4 93.2 C 48.8 93.7 49.3 93.4 49.0 92.8 C 44.9 83.5 54.7 73.6 59.4 68.9 L 81.7 46.6 C 88.1 40.3 93.4 34.8 93.4 28.8 Z M 57.2 77.3 C 45.0 89.5 50.6 101.3 57.7 104.6 C 58.3 104.9 58.6 104.4 58.1 104.0 C 52.4 99.0 54.1 90.7 61.3 83.5 L 81.6 63.2 C 88.0 56.8 93.3 51.3 93.3 45.3 L 93.3 35.9 C 93.3 35.3 92.6 35.3 92.5 35.9 C 90.9 43.6 87.9 46.6 81.6 52.9 L 57.2 77.3 L 57.2 77.3 Z M 84.3 107.7 L 84.3 117.1 C 84.3 117.7 85.0 117.7 85.1 117.1 C 86.7 109.4 89.7 106.4 96.0 100.1 L 106.0 90.1 C 118.2 77.9 120.3 66.0 114.1 58.4 C 113.7 57.9 113.2 58.2 113.5 58.8 C 117.6 68.1 107.8 78.0 103.1 82.7 L 96.0 89.8 C 89.7 96.2 84.3 101.7 84.3 107.7 L 84.3 107.7 Z M 96.1 83.6 C 89.8 89.9 86.7 92.9 85.2 100.6 C 85.1 101.2 84.4 101.2 84.4 100.6 L 84.4 91.2 C 84.4 85.2 89.8 79.7 96.1 73.3 L 101.2 68.2 C 108.4 61.0 110.1 52.7 104.4 47.7 C 103.9 47.3 104.2 46.8 104.8 47.1 C 111.9 50.3 117.6 62.2 105.3 74.4 C 105.4 74.3 96.1 83.6 96.1 83.6 Z" fill="#112c49" fill-rule="evenodd"/></svg>
@@ -215,15 +431,22 @@ html:has(#penDialog[open]){overflow:hidden}
 </div>
 <div class="wordmark"><h1>Certificate pastorale</h1></div>
 <div class="actions" id="actions">
-<button class="text" id="new"><svg viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></svg>Certificat nou</button>
-<button class="email" hidden><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m3 6 9 7 9-7"/></svg>Pe e-mail</button>
+<button class="text" id="new"><svg viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></svg><span class="desk">Certificat nou</span><span class="mobile">Nou</span></button>
+<button type="button" hidden class="share" title="Distribuie PDF-ul" aria-label="Distribuie PDF-ul"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12 M7 8l5-5 5 5 M5 11H3v10h18V11h-2"/></svg>Distribuie</button>
+<button class="email" title="Trimite pe e-mail" aria-label="Trimite pe e-mail" hidden><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m3 6 9 7 9-7"/></svg>Pe e-mail</button>
 <button class="main download"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Descarcă PDF</button>
 </div></div></header>
+<div id="mobileHeading" class="mobile"><div role="heading" aria-level="1">Certificate pastorale</div><i></i></div>
+<nav class="mobile steps" aria-label="Etapele certificatului">
+<button data-goto="1"><span>1</span>Date</button><i></i>
+<button data-goto="2"><span>2</span>Biserică</button><i></i>
+<button data-goto="3"><span>3</span>Semnătură</button>
+</nav>
 <main>
 <aside>
 <form id="fields" autocomplete="off">
-<section class="fields">
-<div class="row spaced"><h2>Certificat</h2><button type="button" class="text" id="demo">Încarcă exemplul</button></div>
+<section class="fields" id="part1">
+<h2 class="desk">Datele certificatului</h2>
 <div class="field-block">
 <span class="label" id="typeLabel">Tipul certificatului</span>
 <select id="type" hidden tabindex="-1" aria-hidden="true"><option value="ord">Hirotonire</option><option value="bap">Botez</option><option value="faith">Mărturisire de credință</option></select>
@@ -251,7 +474,7 @@ html:has(#penDialog[open]){overflow:hidden}
   </ul>
 </div>
 </div>
-<label>Nume și prenume<input id="name" placeholder="Numele complet" required maxlength="84"></label>
+<label>Nume și prenume<input id="name" placeholder="Numele complet al fratelui" required maxlength="84"></label>
 <div id="roleBox" class="field-block">
 <span class="label" id="roleLabel">Slujba</span>
 <select id="role" hidden tabindex="-1" aria-hidden="true"><option value="prezbiter">prezbiter</option><option value="diacon">diacon</option></select>
@@ -260,16 +483,17 @@ html:has(#penDialog[open]){overflow:hidden}
   <button type="button" class="seg-pill" data-role="diacon" role="radio" aria-checked="false">Diacon</button>
 </div>
 </div>
+<label><span id="whenLabel">Data hirotonirii</span><input id="when" type="date" required min="1800-01-01" max="2199-12-31"></label><p class="help" id="draftNote" hidden>Acest model este în lucru. PDF-ul va fi marcat ca atare.</p>
 </section>
-<section class="fields"><h3>Ceremonie</h3>
+<section class="fields" id="part2"><h2 class="desk">Biserică și pastor</h2>
 <fieldset class="congregation">
 <legend id="churchLabel">Biserica adunării generale</legend>
-<label>Nume propriu <small>· opțional</small><input id="church" maxlength="86" placeholder="De exemplu, Labirint" aria-describedby="churchHint"></label>
+<label>Nume propriu <small>· opțional</small><input id="church" maxlength="86" placeholder="Ex. Labirint" aria-describedby="churchHint"></label>
 <div class="pair">
-<label>Localitate<input id="city" required maxlength="86" placeholder="București"></label>
+<label>Localitate<input id="city" required maxlength="86" placeholder="Ex. București"></label>
 <label>Județ <small>· opțional</small><input id="county" maxlength="56"></label>
 </div>
-<p class="help" id="churchHint">Lasă numele liber dacă biserica poartă numele localității.</p>
+<p class="help" id="churchHint">Fără nume propriu? Scrie doar localitatea.</p>
 </fieldset>
 <div id="placeBlock" class="fields">
 <label class="check"><input type="checkbox" id="same" checked> Ceremonia are loc în aceeași biserică</label>
@@ -283,13 +507,12 @@ html:has(#penDialog[open]){overflow:hidden}
 </fieldset>
 </div>
 <label>Pastor oficiant<input id="pastor" required placeholder="Numele complet, fără titlu" maxlength="84"></label>
-<div class="pair"><label><span id="whenLabel">Data hirotonirii</span><input id="when" type="date" required min="1800-01-01" max="2199-12-31"></label>
-<label>Data emiterii<input id="issued" type="date" required min="1800-01-01" max="2199-12-31"></label></div>
-<label>Număr din registru <small>· opțional</small><input id="number" maxlength="20" placeholder="Doar dacă a fost deja alocat"></label>
+<div class="pair issue"><label>Data emiterii<input id="issued" type="date" required min="1800-01-01" max="2199-12-31"></label>
+<label>Nr. registru <small>· opțional</small><input id="number" maxlength="20" placeholder="Opțional"></label></div>
 </section>
 </form>
 <section class="fields signsection" id="signaturePanel" aria-labelledby="signTitle">
-<div class="row spaced"><h3 id="signTitle">Semnătura pastorului</h3><small>Opțional</small></div>
+<div class="row spaced"><h2 id="signTitle">Semnătura pastorului</h2><small>Opțional</small></div>
 <input id="signatureFile" hidden type="file" accept="image/png,image/jpeg,.png,.jpg,.jpeg" aria-label="Semnătura pastorului în format PNG sau JPG">
 <button type="button" id="writeInk" class="upload" aria-haspopup="dialog">
 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17c4-3 8-10 8-13S7 4 6 11s2 9 5 5l2-3q0 6 4 3l3-2M3 21h18"/></svg>
@@ -314,35 +537,49 @@ html:has(#penDialog[open]){overflow:hidden}
 <div class="inkButtons"><button id="autoInk" type="button">Recentrează</button><button id="redrawInk" type="button" aria-haspopup="dialog">Desenează</button><button id="swapInk" type="button">Încarcă fișier</button><button id="removeInk" type="button">Elimină</button></div>
 <p class="help" id="privacy">Semnătura se include în PDF și se șterge din formular la „Certificat nou”.</p>
 </div>
-<p id="signStatus" role="status" hidden></p>
+<p id="signStatus" role="status" hidden></p><p class="help" id="signTip">Pentru a semna de mână după tipărire, continuă fără semnătură.</p>
 </section>
 </aside>
 <div class="preview"><div id="stage">
-<div class="row spaced tools"><div class="row"><h2>Previzualizare</h2><span class="context-pill" id="contextPill">Hirotonire · Prezbiter</span><span class="badge" id="demoBadge">Date de exemplu</span></div>
-<div class="row"><small>A4 &nbsp;·&nbsp; Orizontal</small><button id="expand" class="text"><svg viewBox="0 0 24 24"><path d="M3 9V3h6M3 15v6h6m6 0h6v-6M15 3h6v6"/></svg>Mărește</button></div></div>
+<div class="tools">
+<h2>Previzualizare</h2><span id="contextPill" hidden></span><span id="demoBadge" hidden>Exemplu</span>
+<div class="row"><button id="lookToggle" class="text" aria-expanded="false" aria-controls="preferences"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h3m5 0h10M3 17h10m5 0h3M6 7a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0-5 0M13 17a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0-5 0"/></svg>Aspect</button>
+<button id="expand" class="text" aria-label="Mărește certificatul"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9V3h6M3 15v6h6m6 0h6v-6M15 3h6v6"/></svg><span class="desk">Mărește</span></button></div>
+</div>
 <div class="paper" id="preview"></div>
 <p id="err" class="notice" role="alert" hidden></p>
+<div id="preferences" hidden>
 <div class="look" role="group" aria-label="Aspectul certificatului">
 <button type="button" class="option" data-style="solemn"><i class="swatch s2"></i>Două benzi</button>
 <button type="button" class="option" data-style="clasic"><i class="swatch s1"></i>Bandă în stânga</button>
 <span class="look-sep" aria-hidden="true"></span>
-<select id="brand" hidden tabindex="-1" aria-hidden="true"><option value="twotone" selected>Simbol bleumarin &amp; auriu</option><option value="symbol">Simbol bleumarin (Oficial)</option></select>
-<button type="button" class="option opt-emblem" data-brand="twotone" aria-pressed="true"><svg class="emb-swatch" viewBox="2 2 158 142" aria-hidden="true"><path d="M 84.4 133.6 C 84.4 134.2 85.1 134.2 85.2 133.6 C 86.1 129.4 87.4 126.6 89.5 123.8 L 84.9 123.8 C 84.7 123.8 84.5 124.0 84.5 124.2 C 84.5 124.2 84.5 124.2 84.5 124.2 L 84.5 133.6 L 84.4 133.6 Z M 106.6 112.2 L 96.1 122.8 C 89.7 129.2 84.4 134.7 84.4 140.7 L 84.4 142.4 C 84.4 142.9 85.0 142.9 85.1 142.5 C 87.1 137.1 93.7 131.4 105.7 133.4 C 105.7 133.4 158.3 142.5 158.8 142.5 C 159.3 142.5 159.6 142.0 159.2 141.6 C 159.0 141.4 134.7 117.1 134.7 117.1 L 106.6 112.2 L 106.6 112.2 Z M 68.6 123.8 C 68.4 123.8 68.2 123.6 68.2 123.4 L 68.2 118.0 C 68.2 117.8 68.4 117.6 68.6 117.6 L 77.8 117.6 C 78.0 117.6 78.2 117.4 78.2 117.2 C 78.2 112.3 74.5 109.0 59.7 111.6 L 27.8 117.1 C 27.8 117.1 3.5 141.4 3.3 141.6 C 3.0 142.0 3.2 142.5 3.7 142.5 C 4.1 142.5 56.8 133.4 56.8 133.4 C 68.9 131.4 75.5 137.1 77.4 142.5 C 77.6 143.0 78.1 142.9 78.1 142.4 L 78.1 124.2 C 78.1 124.0 77.9 123.8 77.7 123.8 L 68.6 123.8 Z" fill="#0d2037" fill-rule="evenodd"/><path d="M 118.4 75.1 C 118.2 74.5 117.7 74.4 117.7 75.1 C 117.8 81.2 116.0 86.4 104.9 97.6 L 96.1 106.4 C 92.1 110.4 88.5 114.1 86.4 117.7 L 95.1 117.7 L 96.1 116.7 L 108.7 104.1 C 119.2 93.4 120.7 82.3 118.4 75.1 Z M 53.9 47.7 C 43.4 58.2 41.9 69.3 44.2 76.6 C 44.4 77.2 44.9 77.3 44.9 76.6 C 44.8 70.5 46.6 65.3 57.7 54.1 L 81.7 30.1 C 88.1 23.7 93.4 18.2 93.4 12.2 L 93.4 2.9 C 93.4 2.3 92.7 2.3 92.6 2.9 C 91.0 10.6 88.0 13.6 81.6 19.9 L 53.9 47.7 L 53.9 47.7 Z M 93.4 28.8 L 93.4 19.4 C 93.4 18.8 92.7 18.8 92.6 19.4 C 91.1 27.0 88.0 30.0 81.7 36.4 L 56.5 61.5 C 44.3 73.7 42.2 85.6 48.4 93.2 C 48.8 93.7 49.3 93.4 49.0 92.8 C 44.9 83.5 54.7 73.6 59.4 68.9 L 81.7 46.6 C 88.1 40.3 93.4 34.8 93.4 28.8 Z M 57.2 77.3 C 45.0 89.5 50.6 101.3 57.7 104.6 C 58.3 104.9 58.6 104.4 58.1 104.0 C 52.4 99.0 54.1 90.7 61.3 83.5 L 81.6 63.2 C 88.0 56.8 93.3 51.3 93.3 45.3 L 93.3 35.9 C 93.3 35.3 92.6 35.3 92.5 35.9 C 90.9 43.6 87.9 46.6 81.6 52.9 L 57.2 77.3 L 57.2 77.3 Z M 84.3 107.7 L 84.3 117.1 C 84.3 117.7 85.0 117.7 85.1 117.1 C 86.7 109.4 89.7 106.4 96.0 100.1 L 106.0 90.1 C 118.2 77.9 120.3 66.0 114.1 58.4 C 113.7 57.9 113.2 58.2 113.5 58.8 C 117.6 68.1 107.8 78.0 103.1 82.7 L 96.0 89.8 C 89.7 96.2 84.3 101.7 84.3 107.7 L 84.3 107.7 Z M 96.1 83.6 C 89.8 89.9 86.7 92.9 85.2 100.6 C 85.1 101.2 84.4 101.2 84.4 100.6 L 84.4 91.2 C 84.4 85.2 89.8 79.7 96.1 73.3 L 101.2 68.2 C 108.4 61.0 110.1 52.7 104.4 47.7 C 103.9 47.3 104.2 46.8 104.8 47.1 C 111.9 50.3 117.6 62.2 105.3 74.4 C 105.4 74.3 96.1 83.6 96.1 83.6 Z" fill="#b69350" fill-rule="evenodd"/></svg>Bleumarin &amp; auriu</button>
-<button type="button" class="option opt-emblem" data-brand="symbol" aria-pressed="false"><svg class="emb-swatch" viewBox="2 2 158 142" aria-hidden="true"><path d="M 84.4 133.6 C 84.4 134.2 85.1 134.2 85.2 133.6 C 86.1 129.4 87.4 126.6 89.5 123.8 L 84.9 123.8 C 84.7 123.8 84.5 124.0 84.5 124.2 C 84.5 124.2 84.5 124.2 84.5 124.2 L 84.5 133.6 L 84.4 133.6 Z M 106.6 112.2 L 96.1 122.8 C 89.7 129.2 84.4 134.7 84.4 140.7 L 84.4 142.4 C 84.4 142.9 85.0 142.9 85.1 142.5 C 87.1 137.1 93.7 131.4 105.7 133.4 C 105.7 133.4 158.3 142.5 158.8 142.5 C 159.3 142.5 159.6 142.0 159.2 141.6 C 159.0 141.4 134.7 117.1 134.7 117.1 L 106.6 112.2 L 106.6 112.2 Z M 68.6 123.8 C 68.4 123.8 68.2 123.6 68.2 123.4 L 68.2 118.0 C 68.2 117.8 68.4 117.6 68.6 117.6 L 77.8 117.6 C 78.0 117.6 78.2 117.4 78.2 117.2 C 78.2 112.3 74.5 109.0 59.7 111.6 L 27.8 117.1 C 27.8 117.1 3.5 141.4 3.3 141.6 C 3.0 142.0 3.2 142.5 3.7 142.5 C 4.1 142.5 56.8 133.4 56.8 133.4 C 68.9 131.4 75.5 137.1 77.4 142.5 C 77.6 143.0 78.1 142.9 78.1 142.4 L 78.1 124.2 C 78.1 124.0 77.9 123.8 77.7 123.8 L 68.6 123.8 Z" fill="#0d2037" fill-rule="evenodd"/><path d="M 118.4 75.1 C 118.2 74.5 117.7 74.4 117.7 75.1 C 117.8 81.2 116.0 86.4 104.9 97.6 L 96.1 106.4 C 92.1 110.4 88.5 114.1 86.4 117.7 L 95.1 117.7 L 96.1 116.7 L 108.7 104.1 C 119.2 93.4 120.7 82.3 118.4 75.1 Z M 53.9 47.7 C 43.4 58.2 41.9 69.3 44.2 76.6 C 44.4 77.2 44.9 77.3 44.9 76.6 C 44.8 70.5 46.6 65.3 57.7 54.1 L 81.7 30.1 C 88.1 23.7 93.4 18.2 93.4 12.2 L 93.4 2.9 C 93.4 2.3 92.7 2.3 92.6 2.9 C 91.0 10.6 88.0 13.6 81.6 19.9 L 53.9 47.7 L 53.9 47.7 Z M 93.4 28.8 L 93.4 19.4 C 93.4 18.8 92.7 18.8 92.6 19.4 C 91.1 27.0 88.0 30.0 81.7 36.4 L 56.5 61.5 C 44.3 73.7 42.2 85.6 48.4 93.2 C 48.8 93.7 49.3 93.4 49.0 92.8 C 44.9 83.5 54.7 73.6 59.4 68.9 L 81.7 46.6 C 88.1 40.3 93.4 34.8 93.4 28.8 Z M 57.2 77.3 C 45.0 89.5 50.6 101.3 57.7 104.6 C 58.3 104.9 58.6 104.4 58.1 104.0 C 52.4 99.0 54.1 90.7 61.3 83.5 L 81.6 63.2 C 88.0 56.8 93.3 51.3 93.3 45.3 L 93.3 35.9 C 93.3 35.3 92.6 35.3 92.5 35.9 C 90.9 43.6 87.9 46.6 81.6 52.9 L 57.2 77.3 L 57.2 77.3 Z M 84.3 107.7 L 84.3 117.1 C 84.3 117.7 85.0 117.7 85.1 117.1 C 86.7 109.4 89.7 106.4 96.0 100.1 L 106.0 90.1 C 118.2 77.9 120.3 66.0 114.1 58.4 C 113.7 57.9 113.2 58.2 113.5 58.8 C 117.6 68.1 107.8 78.0 103.1 82.7 L 96.0 89.8 C 89.7 96.2 84.3 101.7 84.3 107.7 L 84.3 107.7 Z M 96.1 83.6 C 89.8 89.9 86.7 92.9 85.2 100.6 C 85.1 101.2 84.4 101.2 84.4 100.6 L 84.4 91.2 C 84.4 85.2 89.8 79.7 96.1 73.3 L 101.2 68.2 C 108.4 61.0 110.1 52.7 104.4 47.7 C 103.9 47.3 104.2 46.8 104.8 47.1 C 111.9 50.3 117.6 62.2 105.3 74.4 C 105.4 74.3 96.1 83.6 96.1 83.6 Z" fill="#0d2037" fill-rule="evenodd"/></svg>Bleumarin</button>
+<select id="brand" hidden tabindex="-1" aria-hidden="true"><option value="twotone">Simbol bleumarin &amp; auriu</option><option value="symbol" selected>Simbol bleumarin (Oficial)</option></select>
+<button type="button" class="option opt-emblem" data-brand="symbol" aria-pressed="true"><svg class="emb-swatch" viewBox="2 2 158 142" aria-hidden="true"><path d="M 84.4 133.6 C 84.4 134.2 85.1 134.2 85.2 133.6 C 86.1 129.4 87.4 126.6 89.5 123.8 L 84.9 123.8 C 84.7 123.8 84.5 124.0 84.5 124.2 C 84.5 124.2 84.5 124.2 84.5 124.2 L 84.5 133.6 L 84.4 133.6 Z M 106.6 112.2 L 96.1 122.8 C 89.7 129.2 84.4 134.7 84.4 140.7 L 84.4 142.4 C 84.4 142.9 85.0 142.9 85.1 142.5 C 87.1 137.1 93.7 131.4 105.7 133.4 C 105.7 133.4 158.3 142.5 158.8 142.5 C 159.3 142.5 159.6 142.0 159.2 141.6 C 159.0 141.4 134.7 117.1 134.7 117.1 L 106.6 112.2 L 106.6 112.2 Z M 68.6 123.8 C 68.4 123.8 68.2 123.6 68.2 123.4 L 68.2 118.0 C 68.2 117.8 68.4 117.6 68.6 117.6 L 77.8 117.6 C 78.0 117.6 78.2 117.4 78.2 117.2 C 78.2 112.3 74.5 109.0 59.7 111.6 L 27.8 117.1 C 27.8 117.1 3.5 141.4 3.3 141.6 C 3.0 142.0 3.2 142.5 3.7 142.5 C 4.1 142.5 56.8 133.4 56.8 133.4 C 68.9 131.4 75.5 137.1 77.4 142.5 C 77.6 143.0 78.1 142.9 78.1 142.4 L 78.1 124.2 C 78.1 124.0 77.9 123.8 77.7 123.8 L 68.6 123.8 Z" fill="#0d2037" fill-rule="evenodd"/><path d="M 118.4 75.1 C 118.2 74.5 117.7 74.4 117.7 75.1 C 117.8 81.2 116.0 86.4 104.9 97.6 L 96.1 106.4 C 92.1 110.4 88.5 114.1 86.4 117.7 L 95.1 117.7 L 96.1 116.7 L 108.7 104.1 C 119.2 93.4 120.7 82.3 118.4 75.1 Z M 53.9 47.7 C 43.4 58.2 41.9 69.3 44.2 76.6 C 44.4 77.2 44.9 77.3 44.9 76.6 C 44.8 70.5 46.6 65.3 57.7 54.1 L 81.7 30.1 C 88.1 23.7 93.4 18.2 93.4 12.2 L 93.4 2.9 C 93.4 2.3 92.7 2.3 92.6 2.9 C 91.0 10.6 88.0 13.6 81.6 19.9 L 53.9 47.7 L 53.9 47.7 Z M 93.4 28.8 L 93.4 19.4 C 93.4 18.8 92.7 18.8 92.6 19.4 C 91.1 27.0 88.0 30.0 81.7 36.4 L 56.5 61.5 C 44.3 73.7 42.2 85.6 48.4 93.2 C 48.8 93.7 49.3 93.4 49.0 92.8 C 44.9 83.5 54.7 73.6 59.4 68.9 L 81.7 46.6 C 88.1 40.3 93.4 34.8 93.4 28.8 Z M 57.2 77.3 C 45.0 89.5 50.6 101.3 57.7 104.6 C 58.3 104.9 58.6 104.4 58.1 104.0 C 52.4 99.0 54.1 90.7 61.3 83.5 L 81.6 63.2 C 88.0 56.8 93.3 51.3 93.3 45.3 L 93.3 35.9 C 93.3 35.3 92.6 35.3 92.5 35.9 C 90.9 43.6 87.9 46.6 81.6 52.9 L 57.2 77.3 L 57.2 77.3 Z M 84.3 107.7 L 84.3 117.1 C 84.3 117.7 85.0 117.7 85.1 117.1 C 86.7 109.4 89.7 106.4 96.0 100.1 L 106.0 90.1 C 118.2 77.9 120.3 66.0 114.1 58.4 C 113.7 57.9 113.2 58.2 113.5 58.8 C 117.6 68.1 107.8 78.0 103.1 82.7 L 96.0 89.8 C 89.7 96.2 84.3 101.7 84.3 107.7 L 84.3 107.7 Z M 96.1 83.6 C 89.8 89.9 86.7 92.9 85.2 100.6 C 85.1 101.2 84.4 101.2 84.4 100.6 L 84.4 91.2 C 84.4 85.2 89.8 79.7 96.1 73.3 L 101.2 68.2 C 108.4 61.0 110.1 52.7 104.4 47.7 C 103.9 47.3 104.2 46.8 104.8 47.1 C 111.9 50.3 117.6 62.2 105.3 74.4 C 105.4 74.3 96.1 83.6 96.1 83.6 Z" fill="#0d2037" fill-rule="evenodd"/></svg>Bleumarin</button>
+<button type="button" class="option opt-emblem" data-brand="twotone" aria-pressed="false"><svg class="emb-swatch" viewBox="2 2 158 142" aria-hidden="true"><path d="M 84.4 133.6 C 84.4 134.2 85.1 134.2 85.2 133.6 C 86.1 129.4 87.4 126.6 89.5 123.8 L 84.9 123.8 C 84.7 123.8 84.5 124.0 84.5 124.2 C 84.5 124.2 84.5 124.2 84.5 124.2 L 84.5 133.6 L 84.4 133.6 Z M 106.6 112.2 L 96.1 122.8 C 89.7 129.2 84.4 134.7 84.4 140.7 L 84.4 142.4 C 84.4 142.9 85.0 142.9 85.1 142.5 C 87.1 137.1 93.7 131.4 105.7 133.4 C 105.7 133.4 158.3 142.5 158.8 142.5 C 159.3 142.5 159.6 142.0 159.2 141.6 C 159.0 141.4 134.7 117.1 134.7 117.1 L 106.6 112.2 L 106.6 112.2 Z M 68.6 123.8 C 68.4 123.8 68.2 123.6 68.2 123.4 L 68.2 118.0 C 68.2 117.8 68.4 117.6 68.6 117.6 L 77.8 117.6 C 78.0 117.6 78.2 117.4 78.2 117.2 C 78.2 112.3 74.5 109.0 59.7 111.6 L 27.8 117.1 C 27.8 117.1 3.5 141.4 3.3 141.6 C 3.0 142.0 3.2 142.5 3.7 142.5 C 4.1 142.5 56.8 133.4 56.8 133.4 C 68.9 131.4 75.5 137.1 77.4 142.5 C 77.6 143.0 78.1 142.9 78.1 142.4 L 78.1 124.2 C 78.1 124.0 77.9 123.8 77.7 123.8 L 68.6 123.8 Z" fill="#0d2037" fill-rule="evenodd"/><path d="M 118.4 75.1 C 118.2 74.5 117.7 74.4 117.7 75.1 C 117.8 81.2 116.0 86.4 104.9 97.6 L 96.1 106.4 C 92.1 110.4 88.5 114.1 86.4 117.7 L 95.1 117.7 L 96.1 116.7 L 108.7 104.1 C 119.2 93.4 120.7 82.3 118.4 75.1 Z M 53.9 47.7 C 43.4 58.2 41.9 69.3 44.2 76.6 C 44.4 77.2 44.9 77.3 44.9 76.6 C 44.8 70.5 46.6 65.3 57.7 54.1 L 81.7 30.1 C 88.1 23.7 93.4 18.2 93.4 12.2 L 93.4 2.9 C 93.4 2.3 92.7 2.3 92.6 2.9 C 91.0 10.6 88.0 13.6 81.6 19.9 L 53.9 47.7 L 53.9 47.7 Z M 93.4 28.8 L 93.4 19.4 C 93.4 18.8 92.7 18.8 92.6 19.4 C 91.1 27.0 88.0 30.0 81.7 36.4 L 56.5 61.5 C 44.3 73.7 42.2 85.6 48.4 93.2 C 48.8 93.7 49.3 93.4 49.0 92.8 C 44.9 83.5 54.7 73.6 59.4 68.9 L 81.7 46.6 C 88.1 40.3 93.4 34.8 93.4 28.8 Z M 57.2 77.3 C 45.0 89.5 50.6 101.3 57.7 104.6 C 58.3 104.9 58.6 104.4 58.1 104.0 C 52.4 99.0 54.1 90.7 61.3 83.5 L 81.6 63.2 C 88.0 56.8 93.3 51.3 93.3 45.3 L 93.3 35.9 C 93.3 35.3 92.6 35.3 92.5 35.9 C 90.9 43.6 87.9 46.6 81.6 52.9 L 57.2 77.3 L 57.2 77.3 Z M 84.3 107.7 L 84.3 117.1 C 84.3 117.7 85.0 117.7 85.1 117.1 C 86.7 109.4 89.7 106.4 96.0 100.1 L 106.0 90.1 C 118.2 77.9 120.3 66.0 114.1 58.4 C 113.7 57.9 113.2 58.2 113.5 58.8 C 117.6 68.1 107.8 78.0 103.1 82.7 L 96.0 89.8 C 89.7 96.2 84.3 101.7 84.3 107.7 L 84.3 107.7 Z M 96.1 83.6 C 89.8 89.9 86.7 92.9 85.2 100.6 C 85.1 101.2 84.4 101.2 84.4 100.6 L 84.4 91.2 C 84.4 85.2 89.8 79.7 96.1 73.3 L 101.2 68.2 C 108.4 61.0 110.1 52.7 104.4 47.7 C 103.9 47.3 104.2 46.8 104.8 47.1 C 111.9 50.3 117.6 62.2 105.3 74.4 C 105.4 74.3 96.1 83.6 96.1 83.6 Z" fill="#b69350" fill-rule="evenodd"/></svg>Bleumarin &amp; auriu</button>
 <label class="check"><input type="checkbox" id="mark" checked> Filigran</label>
 </div>
 <details id="fine"><summary>Reglaje de tipar</summary><div class="finegrid">
 <label>Simbol <output id="figLogo"></output><input id="logoMM" type="range" min="15" max="24" step=".5" value="18.5"></label>
 <label>Titlu <output id="figTitle"></output><input id="titlePT" type="range" min="56" max="66" step=".5" value="62"></label>
 <label>Text <output id="figText"></output><input id="bodyPT" type="range" min="16" max="20" step=".5" value="17.5"></label>
-<button class="text" type="button" id="resetSizes">Restabilește</button></div></details>
+<button class="text" type="button" id="resetSizes">Restabilește</button></div></details></div>
+<div id="previewMeta"><span id="previewState"></span><span>A4 orizontal</span></div>
+<div class="mobile" id="summary" hidden>
+<button type="button" data-revise="1"><span><strong id="summaryName"></strong><small id="summaryDay"></small></span></button>
+<button type="button" data-revise="2"><span><strong id="summaryChurch"></strong><small id="summaryPastor"></small></span></button>
+<button type="button" data-revise="3"><span id="summarySign"></span></button>
+</div>
 <div class="bottom"><svg viewBox="0 0 24 24"><path d="M12 22c4-2 8-5 8-12V5l-8-3-8 3v5c0 7 4 10 8 12Z"/><path d="m8 12 3 3 5-6"/></svg>
-<p id="info" class="muted">PDF-ul se generează pe dispozitivul tău. Datele nu se salvează în aplicație.</p></div>
+<p id="info" class="muted">Datele rămân pe dispozitivul tău.</p></div>
 <p class="notice" id="review" hidden>Model în lucru — designul și formularea urmează să fie aprobate.</p>
 </div></div>
 </main>
-<div class="row" id="endActions"><button id="back">Vezi certificatul</button><button class="main download">Descarcă PDF</button><button hidden class="email">Pe e-mail</button></div>
-<dialog id="zoom"><div class="row"><strong>Previzualizare A4</strong><button data-close>Închide</button></div><div id="big" class="paper"></div></dialog>
+<div id="stepError" class="mobile" role="alert" hidden></div>
+<div class="mobile" id="endActions">
+<div id="navForm"><button id="back" class="text"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12Q12 -3 22 12Q12 27 2 12Z M15.3 12a3.3 3.3 0 1 0-6.6 0a3.3 3.3 0 1 0 6.6 0"/></svg>Vezi modelul</button><button class="main" id="nextStep"><span>Continuă</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button></div>
+<div id="navPreview"><button id="edit" class="text"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m6 6-6-6 6-6"/></svg>Înapoi</button><button type="button" hidden class="share" title="Distribuie PDF-ul" aria-label="Distribuie PDF-ul"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12 M7 8l5-5 5 5 M5 11H3v10h18V11h-2"/></svg>Distribuie</button><button class="email" title="Trimite pe e-mail" aria-label="Trimite pe e-mail" hidden><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m3 6 9 7 9-7"/></svg>Pe e-mail</button>
+<button class="main download"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Descarcă PDF</button></div></div>
+<dialog id="zoom"><div class="row"><strong>Previzualizare A4</strong><button data-close>Închide</button></div><div class="zoomScroll"><div id="big" class="paper"></div></div></dialog>
 <dialog id="replace"><h2 id="replaceTitle">Certificat nou</h2><p>Datele din formularul curent vor fi înlocuite. Dacă dorești să păstrezi certificatul, descarcă mai întâi PDF-ul.</p><div class="row"><button data-close>Renunță</button><button class="main" id="agree">Continuă</button></div></dialog>
 <dialog id="penDialog" aria-labelledby="penTitle" aria-describedby="penHint">
 <h2 id="penTitle">Desenează semnătura</h2>
@@ -396,7 +633,6 @@ html:has(#penDialog[open]){overflow:hidden}
 </dialog>
 <dialog id="mail"><h2>Primește certificatul pe e-mail</h2><p class="muted">Poți folosi orice adresă. Îți trimitem întâi un cod, apoi certificatul în format PDF. Pentru acest pas, datele certificatului sunt procesate de Google Apps Script.</p>
 <p id="mailSig" hidden>PDF-ul include semnătura încărcată. La trimitere, imaginea va fi procesată de Google și va apărea în atașament. Verifică adresa destinatarului.</p><label>Adresă de e-mail<input type="email" required autocomplete="email" id="addr" maxlength="150"></label>
-<label id="ccBox">CC <small>· opțional</small><input type="email" autocomplete="off" id="mailCc" maxlength="150" placeholder="ex: alta.adresa@exemplu.ro"></label>
 <label id="codeBox" hidden>Cod de confirmare<input id="code" inputmode="numeric" maxlength="6" autocomplete="one-time-code"></label>
 <p role="status" id="status"></p><div class="row"><button data-close>Închide</button><button class="main" id="send">Cere codul</button></div></dialog>
 <div id="msg" hidden role="status"></div>
@@ -450,7 +686,7 @@ function atelier_(){
   if(!d||!Object.keys(catalog).includes(d.type)||!['clasic','solemn'].includes(d.style)||(d.gender!=null&&d.gender!=='m'))throw Error('Alege varianta certificatului.');
   let v={type:d.type,style:d.style,role:d.role,when:day(d.when),issued:day(d.issued),
     name:letters(d.name,84,'nume'),church:congregation(d.church,d.city,d.county),pastor:letters(d.pastor,84,'pastor'),
-    mark:d.mark!==false,brand:d.brand==='symbol'?'symbol':'twotone',number:d.number?letters(d.number,20,'număr',true):''};
+    mark:d.mark!==false,brand:d.brand==='twotone'?'twotone':'symbol',number:d.number?letters(d.number,20,'număr',true):''};
   if(d.type==='ord'&&!['prezbiter','diacon'].includes(d.role))throw Error('Alege slujba.');
   v.place=d.type==='ord'&&d.same===false?congregation(d.place,d.placeCity,d.placeCounty,true):v.church;
   if(d.issued<d.when)throw Error('Data emiterii este anterioară evenimentului.');
@@ -630,8 +866,8 @@ function atelier_(){
    y+=10;
   }
   const q=ord&&d.role==='prezbiter';
-  const note=q?['„Prezbiterii care cârmuiesc bine, să fie învredniciți de îndoită cinste,','mai ales cei ce se ostenesc cu propovăduirea și cu învățătura, pe care o dau altora.”','1 TIMOTEI 5:17']:
-    ord?['„Căci cei ce slujesc bine ca diaconi dobândesc un loc de cinste','și o mare îndrăzneală în credința care este în Hristos Isus.”','1 TIMOTEI 3:13']:
+  const note=q?['„Prezbiterii care cârmuiesc bine să fie învredniciți de îndoită cinste,','mai ales cei ce se ostenesc cu propovăduirea și cu învățătura pe care o dau altora.”','1 TIMOTEI 5:17']:
+    ord?['„Pentru că cei ce slujesc bine ca diaconi dobândesc un loc de cinste','și o mare îndrăzneală în credința care este în Hristos Isus.”','1 TIMOTEI 3:13']:
     bap?['Cu bucurie pentru legământul încheiat prin botez','și cu rugăciune pentru o viață nouă în Hristos.','ROMANI 6:4']:
         ['Cu bucuria părtășiei în credință,','îți urăm bun venit în familia bisericii.','EFESENI 2:19'];
 
@@ -641,7 +877,16 @@ function atelier_(){
   text(note[2],'C',10.2,left+12,543,dark,'start',.83);
   line(right-185,521,right,521,base,.9);
   text('SEMNĂTURĂ PASTOR','C',11.6,right-92.5,542,base,'middle',.82,194);
-  return {W,H,a,right,textPT:z,signature:input.signature?signatureBox(input.signature,right):null,file:'Certificat-'+m.file+'.pdf'};
+  // This mark travels with the document, including the server-generated PDF.
+  const sample=input.sample===true,draft=!ord;
+  const stamp=draft?(sample?'EXEMPLU  /  MODEL ÎN LUCRU':'MODEL ÎN LUCRU'):sample?'EXEMPLU':'';
+  if(stamp){
+    const sw=width(stamp,'B',12.2,1.4)+30;
+    box(X-sw/2,99,sw,19,'#f3e7d0');
+    text(stamp,'B',12.2,X,113,'#795225','middle',1.4);
+  }
+  const prefix=(sample?'Exemplu-':'')+(draft?'Model-in-lucru-':'');
+  return {W,H,a,right,textPT:z,sample,draft,signature:!sample&&input.signature?signatureBox(input.signature,right):null,file:prefix+'Certificat-'+m.file+'.pdf'};
  }
  // At 120% the signature has 212.4 × 72 pt of clear space, centered on the 185 pt rule.
  // Keep the physical size at 100% identical to earlier versions.
@@ -764,7 +1009,7 @@ const examples={
   "ord": {
     "type": "ord",
     "style": "solemn",
-    "brand": "twotone",
+    "brand": "symbol",
     "name": "Andrei Gabriel Ionescu",
     "role": "prezbiter",
     "when": "2026-03-14",
@@ -782,7 +1027,7 @@ const examples={
   "bap": {
     "type": "bap",
     "style": "solemn",
-    "brand": "twotone",
+    "brand": "symbol",
     "name": "Mihai Șerban",
     "role": "prezbiter",
     "when": "2026-06-20",
@@ -800,7 +1045,7 @@ const examples={
   "faith": {
     "type": "faith",
     "style": "solemn",
-    "brand": "twotone",
+    "brand": "symbol",
     "name": "Ștefan Alexandru Mureșan",
     "role": "prezbiter",
     "when": "2026-09-19",
@@ -820,7 +1065,7 @@ const examples={
 const by=id=>document.getElementById(id),all=s=>[...document.querySelectorAll(s)],app=atelier_();
 const online=typeof google!=='undefined'&&google.script&&google.script.run;
 by('fonts').textContent=Object.entries(app.fonts).map(([id,f])=>'@font-face{font-family:'+id+';src:url(data:font/ttf;base64,'+f.ttf+') format("truetype");font-display:block}').join('');
-let style='solemn',scene=null,demo=true,dirty=false,issuedEdited=false,pending=null,toastTimer,frame;
+let style='solemn',scene=null,dirty=false,issuedEdited=false,toastTimer,frame;
 const keys=['type','name','pastor','role','church','city','county','place','placeCity','placeCounty','when','issued','number'];
 function record(){
  const v={style,logoMM:+by('logoMM').value,bodyPT:+by('bodyPT').value,titlePT:+by('titlePT').value,mark:by('mark').checked,brand:by('brand').value};
@@ -867,6 +1112,9 @@ function syncCustomControls(v){
 }
 function update(){
  cancelAnimationFrame(frame);scene=null;
+ if(ink&&signedValues!==documentValues()){
+   clearInk();show('Datele s-au schimbat. Aplică din nou semnătura după verificare.');
+ }
  let v=record(),ord=v.type==='ord';
  by('figLogo').value=v.logoMM.toLocaleString('ro-RO')+' mm';
  by('figTitle').value=v.titlePT.toLocaleString('ro-RO')+' pt';
@@ -875,9 +1123,13 @@ function update(){
  by('placeCity').required=!v.same;
  by('churchLabel').textContent=ord?'Biserica adunării generale':'Biserica locală';
  by('whenLabel').textContent=app.catalog[v.type].day;
- by('demoBadge').hidden=!demo;
+ const sample=!v.name&&!v.city&&!v.pastor&&!v.church&&!v.place&&!v.county&&!v.number&&!v.placeCity;
+ by('demoBadge').hidden=!sample;
+ by('draftNote').hidden=ord;
+ document.body.classList.toggle('draft',!ord);
+ by('stepError').hidden=true;
  by('review').hidden=ord;
- by('demo').hidden=demo;
+
  syncCustomControls(v);
  all('[data-style]').forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.style===style)));
  pulsePreview([v.type,ord?v.role:'',style,v.brand].join('|'));
@@ -887,33 +1139,56 @@ function update(){
  }
  if(!v.when||!v.issued){missing=true;v.when=v.when||v.issued||today();v.issued=v.issued||v.when}
  try{
-  const pg=app.create(v);
+  const pg=app.create(sample?{...v,...examples[v.type],role:v.role,style,brand:v.brand,sample:true,signature:null}:{...v,sample:missing});
   by('preview').innerHTML=draw(pg);
   lastPage=pg;drawInk();
   by('preview').classList.remove('pending');
   if(!missing)scene=pg;
   by('err').hidden=true;
  }catch(e){
+  by('preview').replaceChildren();lastPage=null;
   by('err').textContent=e.message;by('err').hidden=false;
   by('preview').classList.add('pending');
  }
  by('expand').disabled=!by('err').hidden;
+ by('previewState').textContent=sample?'Date de exemplu':!scene?'Date incomplete':ord?'Hirotonire · '+(v.role==='diacon'?'Diacon':'Prezbiter'):'Model în lucru';
+ by('back').lastChild.textContent=sample?'Vezi modelul':'Previzualizare';
+ all('.email').forEach(b=>b.hidden=!online||!ord||!scene);
+ all('.share').forEach(b=>b.hidden=!canShare||!scene);
+ all('.download').forEach(b=>{b.lastChild.textContent=ord?'Descarcă PDF':'PDF de probă'});
+ by('summary').hidden=!scene;
+ if(scene){
+  by('summaryName').textContent=v.name;
+  by('summaryDay').textContent=app.catalog[v.type].day+' · '+new Date(v.when+'T12:00:00').toLocaleDateString('ro-RO',{day:'numeric',month:'long',year:'numeric'});
+  const title=v.church&&v.church.toLocaleLowerCase('ro-RO')!==v.city.toLocaleLowerCase('ro-RO')?v.church+' · ':'';
+  by('summaryChurch').textContent=title+v.city+(v.county?', '+v.county:'');
+  by('summaryPastor').textContent='Pastor · '+v.pastor;
+  by('summarySign').textContent=ink?'Semnătură aplicată':'Semnare de mână după tipărire';
+ }else{
+  for(const id of ['summaryName','summaryDay','summaryChurch','summaryPastor','summarySign'])by(id).textContent='';
+ }
+ by('navPreview').classList.toggle('incomplete',!scene);
+ by('signTip').hidden=!!ink;
+ if(!online)by('info').textContent=scene?(canShare?'PDF-ul se creează local. Îl poți trimite prin „Distribuie”.':'PDF-ul se creează local. Îl poți atașa unui e-mail.'):'PDF-ul se creează pe dispozitivul tău.';
  document.body.classList.toggle('invalid',!scene);
 }
 function today(){const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}
-function load(sample,keepInk=false){
- if(!keepInk)clearInk();
- let type=by('type').value;
- const obj=sample?examples[type]:{type,role:'prezbiter',when:today(),issued:today()};
- for(let key of keys)by(key).value=obj[key]||'';
- by('same').checked=true;demo=sample;dirty=false;issuedEdited=false;update();
+function load(){
+ clearInk();
+ const type=by('type').value;
+ const obj={type,role:'prezbiter',when:today(),issued:today()};
+ for(const key of keys)by(key).value=obj[key]||'';
+ by('same').checked=true;by('preferences').hidden=true;by('lookToggle').setAttribute('aria-expanded','false');by('fine').open=false;dirty=false;issuedEdited=false;go(1);update();
 }
 function change(e){
  const k=e.target.id;
- if(k==='type'&&demo){load(true,true);return}
+ if((ink||reading)&&keys.concat('same').includes(k)){
+   clearInk();
+   show('Datele s-au schimbat. Aplică din nou semnătura după verificare.');
+ }
  if(k==='issued')issuedEdited=true;
  if(k==='when'&&!issuedEdited)by('issued').value=by('when').value;
- demo=false;dirty=true;scene=null;cancelAnimationFrame(frame);frame=requestAnimationFrame(update);
+ dirty=true;scene=null;cancelAnimationFrame(frame);frame=requestAnimationFrame(update);
 }
 by('fields').addEventListener('input',change);
 by('fields').onsubmit=e=>e.preventDefault();
@@ -924,6 +1199,11 @@ for(const btn of all('[data-role]'))btn.onclick=()=>{
  if(by('role').value===btn.dataset.role)return;
  by('role').value=btn.dataset.role;
  by('role').dispatchEvent(new Event('input',{bubbles:true}));
+};
+for(const radio of all('[data-role]'))radio.onkeydown=e=>{
+ if(['ArrowDown','ArrowRight','ArrowLeft','ArrowUp'].includes(e.key)){
+  e.preventDefault();const other=all('[data-role]').find(b=>b!==radio);other.focus();other.click();
+ }
 };
 // Accessible custom dropdown for Tipul certificatului (keeps #type synced)
 (()=>{
@@ -974,62 +1254,131 @@ for(const btn of all('[data-role]'))btn.onclick=()=>{
  });
  document.addEventListener('pointerdown',e=>{if(isOpen()&&!combo.contains(e.target))close();});
 })();
-function askReplace(sample){
- if(dirty||ink){pending=sample;by('replaceTitle').textContent=sample?'Încarci exemplul?':'Începi un certificat nou?';by('replace').showModal()}
- else load(sample);
-}
-by('agree').onclick=()=>{by('replace').close();load(pending);by('name').focus()};
-by('new').onclick=()=>askReplace(false);by('demo').onclick=()=>askReplace(true);
+by('agree').onclick=()=>{by('replace').close();load()};
+by('new').onclick=()=>{if(dirty||ink)by('replace').showModal();else load()};
 all('[data-close]').forEach(el=>el.onclick=()=>el.closest('dialog').close());
 by('expand').onclick=()=>{by('big').innerHTML=by('preview').innerHTML;by('zoom').showModal()};
 by('zoom').onclose=()=>by('big').replaceChildren();
-by('back').onclick=()=>by('preview').scrollIntoView({behavior:'smooth',block:'center'});
+const small=matchMedia('(max-width:900px)');
+function fitKeyboard(){
+ const screen=window.visualViewport;
+ const open=small.matches&&screen&&screen.scale===1&&screen.height<window.innerHeight-130&&by('fields').contains(document.activeElement);
+ document.body.classList.toggle('typing',!!open);
+}
+window.visualViewport?.addEventListener('resize',fitKeyboard);
+by('fields').addEventListener('focusin',fitKeyboard);
+by('fields').addEventListener('focusout',()=>document.body.classList.remove('typing'));
+let step=1;
+function go(n){
+ step=n;document.body.dataset.step=String(n);
+ document.body.classList.remove('reviewing');
+ all('[data-goto]').forEach(b=>{
+  if(+b.dataset.goto===n)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current');
+  b.classList.toggle('past',+b.dataset.goto<n);
+ });
+ by('stepError').hidden=true;
+ by('nextStep').querySelector('span').textContent=n===3?'Verifică PDF':'Continuă';
+ if(small.matches){document.activeElement?.blur();window.scrollTo(0,0)}
+}
+function checkPart(n){
+ const inputs=all('#part'+n+' input');
+ for(const item of inputs){
+  if(item.disabled)continue;
+  item.setCustomValidity('');
+  if(item.required&&!item.value.trim())item.setCustomValidity('Completează acest câmp.');
+  if(!item.checkValidity()){
+   if(small.matches)go(n);
+   item.focus();item.reportValidity();return false;
+  }
+ }
+ return true;
+}
+by('fields').addEventListener('input',e=>{if(e.target.setCustomValidity)e.target.setCustomValidity('')});
+function reviewPage(){
+ update();document.body.classList.add('reviewing');window.scrollTo(0,0);
+}
+by('back').onclick=reviewPage;
+by('edit').onclick=()=>go(step);
+all('[data-goto]').forEach(btn=>btn.onclick=()=>go(+btn.dataset.goto));
+all('[data-revise]').forEach(btn=>btn.onclick=()=>go(+btn.dataset.revise));
+by('nextStep').onclick=()=>{
+ if(step===1){if(checkPart(1))go(2)}
+ else if(step===2){if(ready())go(3)}
+ else if(ready())reviewPage();
+};
+by('lookToggle').onclick=()=>{
+ const box=by('preferences');box.hidden=!box.hidden;
+ by('lookToggle').setAttribute('aria-expanded',String(!box.hidden));
+ if(!box.hidden)box.scrollIntoView({block:'nearest',behavior:'smooth'});
+};
+by('preview').onclick=e=>{if(small.matches&&!e.target.closest('.ink')&&!by('expand').disabled)by('expand').click()};
 function ready(){
  if(reading)return false;
  update();
- if(!by('fields').reportValidity())return false;
- if(!scene){by('err').scrollIntoView({block:'center'});return false}
+ if(!checkPart(1)||!checkPart(2))return false;
+ if(!scene){
+  if(small.matches){
+   go(/fratelui|beneficiarului|\bnume\b/.test(by('err').textContent)?1:2);by('stepError').textContent=by('err').textContent||'Verifică datele completate.';
+   by('stepError').hidden=false;by('stepError').scrollIntoView({block:'center'});
+  }else by('err').scrollIntoView({block:'center'});
+  return false;
+ }
  return true;
 }
+function makePdf(){return new File([app.pdf(scene)],scene.file,{type:'application/pdf'})}
+let canShare=false;
+try{canShare=!!navigator.share&&!!navigator.canShare?.({files:[new File(['%PDF-1.4'],'certificat.pdf',{type:'application/pdf'})]})}catch{}
+all('.share').forEach(el=>el.onclick=async()=>{
+ if(!ready())return;
+ try{await navigator.share({files:[makePdf()]})}
+ catch(e){if(e.name!=='AbortError')show('Distribuirea nu este disponibilă. Descarcă PDF-ul și atașează-l la e-mail.')}
+});
 all('.download').forEach(el=>el.onclick=()=>{
  if(!ready())return;
- const file=new Blob([app.pdf(scene)],{type:'application/pdf'}),url=URL.createObjectURL(file),link=document.createElement('a');
- link.href=url;link.download=(demo?'Exemplu-':'')+scene.file;
+ const file=makePdf(),url=URL.createObjectURL(file),link=document.createElement('a');
+ link.href=url;link.download=file.name;
  document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
- show('PDF pregătit pentru tipărire pe A4, la 100%.');
+ show(scene.draft?'PDF de probă cu marcaj „MODEL ÎN LUCRU”.':'PDF pregătit pentru tipărire pe A4, la 100%.');
 });
 if(online){
  by('info').textContent='Descărcarea se face pe dispozitiv. Pentru livrare pe e-mail, confirmă adresa cu un cod. Aplicația nu creează o arhivă de certificate.';
  let challenge='',busy=false;
- all('.email').forEach(b=>{b.hidden=false;b.onclick=()=>{
+ all('.email').forEach(b=>{b.onclick=()=>{
   if(!ready())return;
+  if(scene.draft||scene.sample)return;
   if(busy){show('Se procesează cererea anterioară.');return}
-  by('mailSig').hidden=!ink;challenge='';by('addr').value='';by('addr').readOnly=false;by('mailCc').value='';by('mailCc').readOnly=false;by('code').value='';by('codeBox').hidden=true;by('status').textContent='';
+  by('mailSig').hidden=!ink;challenge='';by('addr').value='';by('addr').readOnly=false;by('code').value='';by('codeBox').hidden=true;by('status').textContent='';
   by('send').textContent='Cere codul';by('send').hidden=false;by('mail').showModal();
  }});
  by('send').onclick=()=>{
-  if(busy||!by('addr').reportValidity()||(by('mailCc').value.trim()&&!by('mailCc').reportValidity()))return;
+  if(busy||!by('addr').reportValidity())return;
   if(challenge&&!/^\d{6}$/.test(by('code').value.trim())){by('status').textContent='Introdu cele șase cifre din e-mail.';return}
   busy=true;by('send').disabled=true;by('status').textContent='Se procesează…';
   const done=()=>{busy=false;by('send').disabled=false};
   const server=google.script.run.withFailureHandler(e=>{done();by('status').textContent=(e&&e.message||'Serviciul este indisponibil. Descarcă PDF-ul direct.').replace(/^Error: /,'')}).withSuccessHandler(result=>{
     done();by('status').textContent=result.message;
-    if(result.token){challenge=result.token;by('codeBox').hidden=false;by('addr').readOnly=true;by('mailCc').readOnly=true;by('send').textContent='Trimite PDF';by('code').focus()}
+    if(result.token){challenge=result.token;by('codeBox').hidden=false;by('addr').readOnly=true;by('send').textContent='Trimite PDF';by('code').focus()}
     else{by('send').hidden=true;by('codeBox').hidden=true;by('code').value=''}
   });
   if(!challenge)server.cereCod(by('addr').value.trim());
-  else server.livreaza(by('addr').value.trim(),challenge,by('code').value.trim(),record(),by('mailCc').value.trim());
+  else server.livreaza(by('addr').value.trim(),challenge,by('code').value.trim(),record());
  };
-}else by('actions').classList.add('local');
+}else{
+ by('actions').classList.add('local');
+ by('info').textContent='PDF-ul se creează pe dispozitivul tău.';
+}
 // Semnătura există doar în memoria paginii. Nu salvăm numele sau metadatele fișierului.
-let ink=null,reading=false,revision=0,lastPage=null;
+function documentValues(){
+ return JSON.stringify([...keys.map(key=>by(key).value.trim()),by('same').checked]);
+}
+let signedValues='',ink=null,reading=false,revision=0,lastPage=null;
 const inkControls=['inkScale','inkX','inkLift'];
 function inkData(){
  return ink?{w:ink.w,h:ink.h,pixels:ink.pixels,scale:+by('inkScale').value,x:+by('inkX').value,lift:+by('inkLift').value}:null;
 }
 function drawInk(){
  const active=!!ink;
- by('signEdit').hidden=!active;
+ by('signEdit').hidden=!active;by('signTip').hidden=active;
  by('writeInk').hidden=by('upload').hidden=by('uploadHint').hidden=active;
  by('redrawInk').textContent=ink?.sketch?'Editează desenul':'Desenează';
  const root=by('preview').querySelector('svg');
@@ -1065,9 +1414,10 @@ function signStatus(message='',error=false){
 }
 function inkLoading(state){
  reading=state;by('writeInk').disabled=by('redrawInk').disabled=by('upload').disabled=by('swapInk').disabled=state;
- all('.download,.email').forEach(b=>b.disabled=state);
+ all('.download,.email,.share').forEach(b=>b.disabled=state);
 }
 function clearInk(){
+ signedValues='';
  revision++;inkLoading(false);ink=null;
  by('miniInk').removeAttribute('src');by('signatureFile').value='';
  if(lastPage)lastPage.signature=null;
@@ -1218,6 +1568,7 @@ function stripPaper(crop,level){
 const photo=by('photoCanvas'),clean=by('cleanCanvas'),paperDialog=by('paperDialog');
 let activeCrop=null,cropDrag=null,cleanFrame=0;
 function placeInk(fresh,pos){
+ signedValues=documentValues();
  ink=fresh;by('miniInk').src=fresh.url;by('preview').querySelector('.ink')?.remove();
  if(pos){
   by('inkScale').value=pos.scale;by('inkX').value=pos.x;by('inkLift').value=pos.lift;
@@ -1292,7 +1643,7 @@ cut.onpointerup=e=>{
 };
 cut.onpointercancel=()=>{cropDrag=null;selectPhoto(null)};
 async function importInk(file){
- if(!file||paperDialog.open||penDialog.open)return;
+ if(!file||paperDialog.open||penDialog.open||!ready())return;
  const request=++revision;inkLoading(true);signStatus('Se pregătește semnătura…');
  const img=new Image(),canvas=document.createElement('canvas');
  let url;
@@ -1430,7 +1781,7 @@ function adjustPad(){
  renderPad();
 }
 function openPad(){
- if(reading||penDialog.open||paperDialog.open)return;
+ if(reading||penDialog.open||paperDialog.open||!ready())return;
  const old=ink?.sketch;editing=!!old;
  lines=old?old.lines.slice():[];undone=[];erased=drawing=penView=null;
  penColor=old?.color||'#1b4787';penSize=old?.size||initialPenSize;penUnit=old?.unit||1;
@@ -1506,12 +1857,12 @@ penDialog.onclose=()=>{
  pad.width=pad.height=proof.width=proof.height=0;
 };
 by('writeInk').onclick=by('redrawInk').onclick=openPad;
-by('upload').onclick=by('swapInk').onclick=()=>by('signatureFile').click();
+by('upload').onclick=by('swapInk').onclick=()=>{if(ready())by('signatureFile').click()};
 by('signatureFile').onchange=e=>{const file=e.target.files[0];e.target.value='';importInk(file)};
 by('removeInk').onclick=()=>{clearInk();by('upload').focus({preventScroll:true})};
 by('autoInk').onclick=centerInk;
 for(let id of inkControls)by(id).oninput=drawInk;
-by('privacy').textContent=online?'Semnătura se include în PDF. Dacă alegi trimiterea pe e-mail, imaginea va fi procesată de Google.':'Semnătura rămâne pe dispozitiv. „Certificat nou” o elimină din formular.';
+by('privacy').textContent=online?'Semnătura se include în PDF. Dacă alegi trimiterea pe e-mail, imaginea va fi procesată de Google.':'Semnătura este inclusă ca imagine în PDF. Trimite documentul doar persoanelor de încredere.';
 const panel=by('signaturePanel');
 panel.ondragover=e=>{e.preventDefault();panel.classList.add('dragging')};
 panel.ondragleave=e=>{if(!panel.contains(e.relatedTarget))panel.classList.remove('dragging')};
@@ -1541,7 +1892,8 @@ function bindInkDrag(node,mini){
 }
 bindInkDrag(by('touchArea'),true);bindInkDrag(by('preview'),false);
 
-load(true);
+load();
+window.addEventListener('beforeprint',update);
 
 for (const id of ['logoMM','titlePT','bodyPT']) by(id).oninput=()=>{cancelAnimationFrame(frame);frame=requestAnimationFrame(update)};
 by('resetSizes').onclick=()=>{for(const id of ['logoMM','titlePT','bodyPT'])by(id).value=by(id).defaultValue;update()};
